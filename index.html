@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compta Maison</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="app-header">
+        <h1>Compta Maison</h1>
+        <p>Suivi simple des dépenses du foyer</p>
+      </header>
+
+      <section class="card">
+        <h2>Ajouter une dépense</h2>
+        <form id="expense-form" class="expense-form">
+          <label>
+            Date
+            <input type="date" id="date" required />
+          </label>
+
+          <label>
+            Description
+            <input type="text" id="description" placeholder="Courses, internet..." required maxlength="120" />
+          </label>
+
+          <label>
+            Catégorie
+            <select id="category" required>
+              <option value="Alimentation">Alimentation</option>
+              <option value="Logement">Logement</option>
+              <option value="Transport">Transport</option>
+              <option value="Santé">Santé</option>
+              <option value="Loisirs">Loisirs</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </label>
+
+          <label>
+            Montant (€)
+            <input type="number" id="amount" min="0.01" step="0.01" required />
+          </label>
+
+          <button type="submit">Ajouter</button>
+        </form>
+      </section>
+
+      <section class="card summary">
+        <h2>Résumé du mois</h2>
+        <p id="monthly-total">Total: 0,00 €</p>
+        <div id="category-breakdown" class="breakdown"></div>
+      </section>
+
+      <section class="card">
+        <div class="table-header">
+          <h2>Dépenses enregistrées</h2>
+          <button id="clear-all" class="danger" type="button">Tout supprimer</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Catégorie</th>
+                <th>Montant</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="expense-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="empty-row-template">
+      <tr>
+        <td colspan="5" class="empty-state">Aucune dépense enregistrée pour le moment.</td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
